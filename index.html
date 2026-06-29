@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Gold — H2 2026 Independent Analysis</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Calibri', 'Segoe UI', Arial, sans-serif; background: #111; }
+
+:root {
+  --dk:  #2D4A3E;  --dk2: #385B4E;  --br:  #C4956A;  --tn:  #C8B89A;
+  --cr:  #F8F5F0;  --wh:  #FFFFFF;  --ch:  #282828;  --gr:  #6B6B6B;
+  --lr:  #EDE7DC;  --kc:  #E2DBD0;  --pos: #2D6A4F;  --neg: #A83828;
+  --pbg: #DFF2E8;  --nbg: #FAE3DE;  --neu: #EDE9E2;
+  --amber: #B07A30; --ambg: #FDF0DC;
+}
+
+.deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+.slide { position: absolute; inset: 0; display: none; flex-direction: column; }
+.slide.active { display: flex; }
+
+.slide-header {
+  background: var(--dk); padding: 10px 28px 6px;
+  flex: 0 0 auto; border-bottom: 4px solid var(--br);
+}
+.slide-header h2 { color: var(--wh); font-size: 25px; font-weight: 700; }
+.slide-header .sub { color: var(--tn); font-size: 13px; margin-top: 2px; }
+
+.slide-body {
+  flex: 1 1 0; min-height: 0; background: var(--cr);
+  padding: 12px 26px 8px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+}
+
+.chips { display: flex; gap: 10px; flex: 0 0 auto; }
+.chip {
+  flex: 1; background: var(--wh); border-radius: 6px;
+  border: 1px solid #1a1a1a; border-top: 3px solid var(--br); padding: 8px 14px 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  box-shadow: 0 1px 6px rgba(45,74,62,.1);
+}
+.chip .ck { font-size: 12.5px; color: var(--gr); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.chip .cv { font-size: 27px; font-weight: 700; color: var(--ch); line-height: 1; }
+.chip .cd { font-size: 13px; font-weight: 700; padding: 1px 6px; border-radius: 3px; display: inline-block; margin-top: 2px; }
+.chip .cd.pos { background: var(--pbg); color: var(--pos); }
+.chip .cd.neg { background: var(--nbg); color: var(--neg); }
+.chip .cd.neu { background: var(--neu); color: var(--gr); }
+.chip .cd.amb { background: var(--ambg); color: var(--amber); }
+
+.bu-table { width: 100%; border-collapse: collapse; flex: 0 0 auto; margin-top: 4px; }
+.bu-table th.bu-name {
+  background: var(--dk); color: var(--wh); padding: 8px 12px;
+  font-size: 15px; font-weight: 700; text-align: center; letter-spacing: .03em;
+  border: 1px solid var(--dk);
+}
+.bu-table th.sub {
+  background: var(--br); color: var(--wh); padding: 6px 10px;
+  font-size: 13px; font-weight: 700; text-align: center;
+  border: 1px solid var(--br);
+}
+.bu-table th.blank { background: var(--cr); border: none; }
+.bu-table td {
+  padding: 6px 12px; font-size: 14px; text-align: right;
+  vertical-align: middle; white-space: nowrap;
+  border-bottom: 1px solid rgba(180,165,145,.25);
+}
+.bu-table td.label {
+  text-align: left; background: var(--kc) !important;
+  font-weight: 700; color: var(--ch); font-size: 13.5px;
+}
+.bu-table td.label.bold-row { background: var(--dk2) !important; color: var(--wh); }
+.bu-table tr td.bold-cell { font-weight: 700; }
+.bu-table tr:nth-child(odd)  td:not(.label) { background: var(--wh); }
+.bu-table tr:nth-child(even) td:not(.label) { background: var(--lr); }
+td.growth { text-align: center; font-weight: 700; }
+td.growth.pos { background: var(--pbg) !important; color: var(--pos); }
+td.growth.neg { background: var(--nbg) !important; color: var(--neg); }
+td.growth.amb { background: var(--ambg) !important; color: var(--amber); }
+td.growth.neu { background: var(--neu) !important; color: var(--gr); }
+
+.section-label {
+  font-size: 13px; font-weight: 700; color: var(--dk);
+  text-transform: uppercase; letter-spacing: .05em;
+  margin: 6px 0 2px;
+}
+
+.two-tables { display: flex; gap: 14px; flex: 0 0 auto; align-items: flex-start; }
+.two-tables > div { flex: 1; }
+
+.insight {
+  flex: 0 0 auto; border-radius: 5px; padding: 8px 14px;
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13.5px; line-height: 1.45;
+}
+.insight.info { background: #E8F0ED; border-left: 4px solid var(--dk); color: var(--ch); }
+.insight.warn { background: var(--ambg); border-left: 4px solid var(--amber); color: #5A3A10; }
+.insight.crit { background: var(--nbg); border-left: 4px solid var(--neg); color: #5A1A10; }
+.insight.good { background: var(--pbg); border-left: 4px solid var(--pos); color: #1A4A2A; }
+.insight-icon { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+.insight strong { font-weight: 700; }
+
+.title-slide { flex-direction: row !important; background: var(--dk); }
+.tl { flex: 1; padding: 50px 52px; display: flex; flex-direction: column; justify-content: center; }
+.tl .gg { font-size: 78px; font-weight: 700; color: var(--wh); line-height: 1; letter-spacing: -.03em; }
+.tl .h1 { font-size: 28px; color: var(--tn); margin-top: 14px; }
+.tl .per { font-size: 15px; color: #9A8E82; margin-top: 6px; font-style: italic; }
+.tl-div { width: 200px; height: 3px; background: var(--br); margin: 20px 0; }
+.tr {
+  width: 420px; background: var(--dk2);
+  border-left: 3px solid var(--br);
+  padding: 44px 34px; display: flex; flex-direction: column; justify-content: center;
+}
+.tr h3 { color: var(--wh); font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+.tr hr { border: none; border-top: 2px solid var(--br); margin-bottom: 18px; }
+.kr { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.kl { font-size: 14px; color: var(--tn); }
+.kv { font-size: 19px; font-weight: 700; color: var(--wh); }
+
+.nav {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; z-index: 200;
+  background: rgba(28,48,40,.9); padding: 5px 14px; border-radius: 20px;
+  backdrop-filter: blur(6px); box-shadow: 0 2px 12px rgba(0,0,0,.35);
+  user-select: none;
+}
+.nav button { background: none; border: none; color: var(--tn); font-size: 18px; cursor: pointer; padding: 2px 8px; border-radius: 4px; transition: background .15s; line-height: 1; }
+.nav button:hover { background: rgba(255,255,255,.14); }
+.nav .ctr { color: var(--wh); font-size: 11px; min-width: 60px; text-align: center; font-family: inherit; }
+.dots { display: flex; gap: 5px; align-items: center; }
+.di { width: 7px; height: 7px; border-radius: 50%; background: rgba(200,184,154,.3); cursor: pointer; transition: all .2s; }
+.di.active { background: var(--br); transform: scale(1.3); }
+.di:hover { background: rgba(200,184,154,.6); }
+
+.bu-card {
+  background: var(--wh);
+  border-radius: 6px;
+  border: 1px solid #1a1a1a;
+  border-top: 3px solid var(--br);
+  padding: 10px 14px 12px;
+  box-shadow: 0 1px 6px rgba(45,74,62,.1);
+}
+.two-tables > .bu-card { flex: 1 1 0; min-width: 0; }
+.bu-card > .section-label { margin: 0 0 6px; }
+.bu-card.comments {
+  border-top-color: var(--dk);
+  flex: 1 1 0; min-height: 0;
+  display: flex; flex-direction: column; gap: 6px;
+  overflow-y: auto;
+}
+.bu-card.comments .insight {
+  margin: 0;
+  font-size: 13px;
+  padding: 7px 12px;
+}
+
+.risk-card {
+  background: var(--wh); border-radius: 6px; padding: 10px 14px;
+  border: 1px solid #1a1a1a; border-left: 4px solid var(--br); margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(45,74,62,.08);
+}
+.risk-card.red { border-left-color: var(--neg); }
+.risk-card.amber { border-left-color: var(--amber); }
+.risk-card h4 { color: var(--ch); font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.risk-card h4 .badge { display: inline-block; padding: 1px 7px; border-radius: 3px; font-size: 11px; margin-left: 8px; vertical-align: middle; }
+.risk-card h4 .badge.red { background: var(--nbg); color: var(--neg); }
+.risk-card h4 .badge.amber { background: var(--ambg); color: var(--amber); }
+.risk-card p { font-size: 12.5px; color: var(--gr); line-height: 1.45; }
+.risk-card p strong { color: var(--ch); }
+
+.sender-table thead tr:first-child th:nth-child(2),
+.sender-table thead tr:first-child th:nth-child(3) {
+  border-right: 3px solid var(--ch) !important;
+}
+.sender-table thead tr:nth-child(2) th:nth-child(4),
+.sender-table thead tr:nth-child(2) th:nth-child(7),
+.sender-table tbody td:nth-child(4),
+.sender-table tbody td:nth-child(7) {
+  border-right: 3px solid var(--ch) !important;
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ============ SLIDE 1: TITLE ============ -->
+<div class="slide active title-slide" id="s1">
+  <div class="tl">
+    <div class="gg">Galaxy Gold</div>
+    <div class="h1">H2 2026 &nbsp;|&nbsp; Independent Analysis</div>
+    <div class="per">2026-06-29</div>
+    <div class="tl-div"></div>
+    <div class="per">H1 baseline = Jan–May Actual + Jun RR &nbsp;·&nbsp; H2 = Galaxy Plan &nbsp;·&nbsp; Data Cost reallocated by FTD share</div>
+    <div style="margin-top:32px;">
+      <div style="font-size:14px;color:var(--tn);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px;border-left:3px solid var(--br);padding-left:10px;">Total Galaxy (incl. Globigo) — H2 Plan vs H1 Actual</div>
+      <div style="display:flex;gap:14px;">
+        <div style="background:rgba(255,255,255,.10);border-radius:8px;padding:16px 20px;text-align:center;flex:1;"><div style="font-size:14px;color:var(--tn);text-transform:uppercase;letter-spacing:.06em;">FTDs</div><div style="font-size:30px;font-weight:700;color:#fff;line-height:1.1;margin-top:4px;">31,512</div><span class="cd pos">▲ +102.7%</span></div>
+        <div style="background:rgba(255,255,255,.10);border-radius:8px;padding:16px 20px;text-align:center;flex:1;"><div style="font-size:14px;color:var(--tn);text-transform:uppercase;letter-spacing:.06em;">Revenue</div><div style="font-size:30px;font-weight:700;color:#fff;line-height:1.1;margin-top:4px;">€10.0M</div><span class="cd pos">▲ +94.7%</span></div>
+        <div style="background:rgba(255,255,255,.10);border-radius:8px;padding:16px 20px;text-align:center;flex:1;"><div style="font-size:14px;color:var(--tn);text-transform:uppercase;letter-spacing:.06em;">Net Profit</div><div style="font-size:30px;font-weight:700;color:#fff;line-height:1.1;margin-top:4px;">€3.8M</div><span class="cd pos">▲ +142.1%</span></div>
+        <div style="background:rgba(255,255,255,.10);border-radius:8px;padding:16px 20px;text-align:center;flex:1;"><div style="font-size:14px;color:var(--tn);text-transform:uppercase;letter-spacing:.06em;">Net Margin</div><div style="font-size:30px;font-weight:700;color:#fff;line-height:1.1;margin-top:4px;">38.3%</div><span class="cd pos">▲ +7.5pp</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tr">
+    <h3>What Changed</h3>
+    <hr>
+    <div class="kr"><span class="kl">Format</span><span class="kv">H1 vs H2 per BU</span></div>
+    <div class="kr"><span class="kl">BUs covered</span><span class="kv">Messaging · SEO · Globigo</span></div>
+    <div class="kr"><span class="kl">Messaging sub-channels</span><span class="kv">Email · SMS · WA</span></div>
+    <div class="kr"><span class="kl">Data Cost</span><span class="kv">Recast by FTD share</span></div>
+    <div class="kr"><span class="kl">Annual plan column</span><span class="kv">Removed (per scope)</span></div>
+    <div style="margin-top:16px;padding:10px 12px;background:rgba(0,0,0,.2);border-radius:5px;border-left:3px solid var(--br);">
+      <div style="font-size:12px;color:var(--tn);line-height:1.5;">
+        <strong style="color:#fff;display:block;margin-bottom:4px;">The Real Headline</strong>
+        Messaging unit economics improve materially (+12pp margin) — the source plan understated this by leaving Op Cost mis-allocated between H1 and H2.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SLIDE 2: TOTAL GALAXY ============ -->
+<div class="slide" id="s2">
+  <div class="slide-header">
+    <h2>0. Total Galaxy Business</h2>
+    <div class="sub">All 3 BUs combined (Messaging + SEO + Globigo) · H2 Plan vs H1 Actual</div>
+  </div>
+  <div class="slide-body">
+    <div class="chips">
+      <div class="chip"><div class="ck">FTDs</div><div class="cv">31,512</div><span class="cd pos">▲ +102.7%</span></div>
+      <div class="chip"><div class="ck">Revenue</div><div class="cv">€10.0M</div><span class="cd pos">▲ +94.7%</span></div>
+      <div class="chip"><div class="ck">Net Profit</div><div class="cv">€3.83M</div><span class="cd pos">▲ +142.1%</span></div>
+      <div class="chip"><div class="ck">Net Margin</div><div class="cv">38.3%</div><span class="cd pos">▲ +7.5pp</span></div>
+    </div>
+    <div class="two-tables">
+      <div class="bu-card">
+        <div class="section-label">1. Results</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">TOTAL GALAXY</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>15,550</td><td>31,512</td><td class="growth pos">+102.7%</td></tr>
+            <tr><td class="label">Revenue</td><td>€5,142,084</td><td>€10,012,115</td><td class="growth pos">+94.7%</td></tr>
+            <tr><td class="label">Sending Cost</td><td>€2,277,339</td><td>€4,455,243</td><td class="growth amb">+95.6%</td></tr>
+            <tr><td class="label bold-row">Gross Profit</td><td class="bold-cell">€2,864,745</td><td class="bold-cell">€5,556,872</td><td class="growth pos">+94.0%</td></tr>
+            <tr><td class="label">Data Purchase Cost</td><td>€1,272,692</td><td>€1,714,794</td><td class="growth amb">+34.7%</td></tr>
+            <tr><td class="label">Other / Overhead</td><td>€9,000</td><td>€9,000</td><td class="growth neu">—</td></tr>
+            <tr><td class="label bold-row">Net Profit</td><td class="bold-cell">€1,583,053</td><td class="bold-cell">€3,833,078</td><td class="growth pos">+142.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bu-card">
+        <div class="section-label">2. KPI's</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">TOTAL GALAXY</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Rev / FTD</td><td>€331</td><td>€318</td><td class="growth amb">−3.9%</td></tr>
+            <tr><td class="label">Sending Cost / FTD</td><td>€146</td><td>€141</td><td class="growth pos">−3.4%</td></tr>
+            <tr><td class="label">Data Cost / FTD</td><td>€82</td><td>€54</td><td class="growth pos">−33.5%</td></tr>
+            <tr><td class="label">Total CPA / FTD</td><td>€228</td><td>€196</td><td class="growth pos">−14.2%</td></tr>
+            <tr><td class="label">Net / FTD</td><td>€102</td><td>€122</td><td class="growth pos">+19.5%</td></tr>
+            <tr><td class="label">Gross Margin</td><td>55.7%</td><td>55.5%</td><td class="growth pos">flat</td></tr>
+            <tr><td class="label">Net Margin</td><td>30.8%</td><td>38.3%</td><td class="growth pos">+7.5pp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bu-card comments">
+    <div class="section-label">3. Comments / Insights</div>
+    <div class="insight good"><div class="insight-icon">✅</div><div>Plan DOUBLES FTDs and 2.4× Net Profit on a 35% increase in Data Cost — <strong>strong scale leverage</strong>.</div></div>
+    <div class="insight warn"><div class="insight-icon">📌</div><div>Globigo carries the largest growth share: <strong>~75% of incremental FTDs (5,962 of 15,962)</strong> come from Globigo's +766% ramp.</div></div>
+    <div class="insight good"><div class="insight-icon">✅</div><div>Excluding Globigo, the rest of the business (Messaging + SEO) still grows Net Profit <strong>+108%</strong> — the plan is NOT a one-trick story.</div></div>
+    <div class="insight crit"><div class="insight-icon">🔴</div><div>Sending Cost grows <strong>almost exactly in line with revenue</strong> (+96% vs +95%) — no operating leverage on the variable-cost side.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SLIDE 4: MESSAGING ============ -->
+<div class="slide" id="s3">
+  <div class="slide-header">
+    <h2>1. Messaging Business</h2>
+    <div class="sub">Combined Email + SMS + WA · Data Cost reallocated by FTD share (H1 €87.6/FTD · H2 €72.8/FTD)</div>
+  </div>
+  <div class="slide-body">
+    <div class="chips">
+      <div class="chip"><div class="ck">FTDs</div><div class="cv">23,563</div><span class="cd pos">▲ +62.3%</span></div>
+      <div class="chip"><div class="ck">Revenue</div><div class="cv">€7.23M</div><span class="cd pos">▲ +54.9%</span></div>
+      <div class="chip"><div class="ck">Net Profit</div><div class="cv">€2.94M</div><span class="cd pos">▲ +122.2%</span></div>
+      <div class="chip"><div class="ck">Net Margin</div><div class="cv">40.6%</div><span class="cd pos">▲ +12.3pp</span></div>
+    </div>
+    <div class="two-tables">
+      <div class="bu-card">
+        <div class="section-label">1. Results</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">MESSAGING</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>14,522</td><td>23,563</td><td class="growth pos">+62.3%</td></tr>
+            <tr><td class="label">Revenue</td><td>€4,666,906</td><td>€7,229,625</td><td class="growth pos">+54.9%</td></tr>
+            <tr><td class="label">Sending Cost</td><td>€2,072,758</td><td>€2,578,753</td><td class="growth amb">+24.4%</td></tr>
+            <tr><td class="label bold-row">Gross Profit</td><td class="bold-cell">€2,594,148</td><td class="bold-cell">€4,650,872</td><td class="growth pos">+79.3%</td></tr>
+            <tr><td class="label">Data Purchase Cost</td><td>€1,272,692</td><td>€1,714,794</td><td class="growth amb">+34.7%</td></tr>
+            <tr><td class="label bold-row">Net Profit</td><td class="bold-cell">€1,321,456</td><td class="bold-cell">€2,936,078</td><td class="growth pos">+122.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bu-card">
+        <div class="section-label">2. KPI's</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">MESSAGING</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Rev / FTD</td><td>€321</td><td>€307</td><td class="growth amb">−4.5%</td></tr>
+            <tr><td class="label">Sending Cost / FTD</td><td>€143</td><td>€109</td><td class="growth pos">−23.4%</td></tr>
+            <tr><td class="label">Data Cost / FTD</td><td>€88</td><td>€73</td><td class="growth pos">−17.0%</td></tr>
+            <tr><td class="label">Total CPA / FTD</td><td>€230</td><td>€182</td><td class="growth pos">−20.9%</td></tr>
+            <tr><td class="label">Net / FTD</td><td>€91</td><td>€125</td><td class="growth pos">+37.4%</td></tr>
+            <tr><td class="label">Gross Margin</td><td>55.6%</td><td>64.3%</td><td class="growth pos">+8.7pp</td></tr>
+            <tr><td class="label">Net Margin</td><td>28.3%</td><td>40.6%</td><td class="growth pos">+12.3pp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bu-card comments">
+    <div class="section-label">3. Comments / Insights</div>
+    <div class="insight good"><div class="insight-icon">✅</div><div><strong>THE REAL HEADLINE of the whole plan</strong>: messaging unit economics get materially better. Cost/FTD −23%, Net/FTD +37%, Net Margin +12pp.</div></div>
+    <div class="insight good"><div class="insight-icon">✅</div><div>Net Profit MORE THAN DOUBLES (€1.32M → €2.94M) on 62% volume growth — each new FTD lands at higher profitability than the existing book.</div></div>
+    <div class="insight warn"><div class="insight-icon">📌</div><div>Source plan UNDERSTATED this story by leaving Op Cost mis-allocated between H1 (100% on Partners) and H2 (split across SMS/Partners/Email/SEO). After apples-to-apples reallocation, the picture flips from "margin compression" to "margin expansion".</div></div>
+    <div class="insight warn"><div class="insight-icon">⚠️</div><div>Single-vendor concentration: <strong>Fernando alone = ~36% of Messaging net</strong>. Vendor risk concentration worth discussing with Galaxy.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SLIDE 4: EMAIL ============ -->
+<div class="slide" id="s4">
+  <div class="slide-header">
+    <h2>1.A Email Channel</h2>
+    <div class="sub">Email In-House + EMAILM (partner email)</div>
+  </div>
+  <div class="slide-body">
+    <div class="chips">
+      <div class="chip"><div class="ck">FTDs</div><div class="cv">2,533</div><span class="cd pos">▲ +212.7%</span></div>
+      <div class="chip"><div class="ck">Revenue</div><div class="cv">€688K</div><span class="cd pos">▲ +152.5%</span></div>
+      <div class="chip"><div class="ck">Net Profit</div><div class="cv">€451K</div><span class="cd pos">▲ +158.4%</span></div>
+      <div class="chip"><div class="ck">Net Margin</div><div class="cv">65.5%</div><span class="cd pos">▲ +1.5pp</span></div>
+    </div>
+    <div class="two-tables">
+      <div class="bu-card">
+        <div class="section-label">1. Results</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">EMAIL</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>810</td><td>2,533</td><td class="growth pos">+212.7%</td></tr>
+            <tr><td class="label">Revenue</td><td>€272,649</td><td>€688,500</td><td class="growth pos">+152.5%</td></tr>
+            <tr><td class="label">Sending Cost</td><td>€27,015</td><td>€52,920</td><td class="growth amb">+95.9%</td></tr>
+            <tr><td class="label bold-row">Gross Profit</td><td class="bold-cell">€245,634</td><td class="bold-cell">€635,580</td><td class="growth pos">+158.8%</td></tr>
+            <tr><td class="label">Data Purchase Cost</td><td>€70,988</td><td>€184,348</td><td class="growth amb">+159.7%</td></tr>
+            <tr><td class="label bold-row">Net Profit</td><td class="bold-cell">€174,646</td><td class="bold-cell">€451,232</td><td class="growth pos">+158.4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bu-card">
+        <div class="section-label">2. KPI's</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">EMAIL</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Rev / FTD</td><td>€337</td><td>€272</td><td class="growth neg">−19.3%</td></tr>
+            <tr><td class="label">Sending Cost / FTD</td><td>€33</td><td>€21</td><td class="growth pos">−37.4%</td></tr>
+            <tr><td class="label">Data Cost / FTD</td><td>€88</td><td>€73</td><td class="growth pos">−17.0%</td></tr>
+            <tr><td class="label">Total CPA / FTD</td><td>€121</td><td>€94</td><td class="growth pos">−22.6%</td></tr>
+            <tr><td class="label">Net / FTD</td><td>€216</td><td>€178</td><td class="growth amb">−17.4%</td></tr>
+            <tr><td class="label">Net Margin</td><td>64.1%</td><td>65.5%</td><td class="growth pos">+1.5pp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bu-card comments">
+    <div class="section-label">3. Comments / Insights</div>
+    <div class="insight good"><div class="insight-icon">✅</div><div>Biggest % growth channel in Messaging: <strong>3.1× volume, 2.6× net</strong>.</div></div>
+    <div class="insight crit"><div class="insight-icon">🔴</div><div>Rev/FTD drops 19% (€337 → €272) because EMAILM (partner email) is ramping fast at a lower per-FTD revenue (€250 vs Email IH's €399). <strong>Mix-shift effect.</strong></div></div>
+    <div class="insight good"><div class="insight-icon">✅</div><div>Net Margin still expands — Email is the most capital-efficient channel; cost structure absorbs the lower per-FTD price.</div></div>
+    <div class="insight warn"><div class="insight-icon">⚠️</div><div>EMAILM jumps from 429 to 2,160 FTDs (+403%) — biggest single line item in the entire plan in % terms. Worth asking Galaxy how much is contracted vs aspirational.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SLIDE 5: SMS ============ -->
+<div class="slide" id="s5">
+  <div class="slide-header">
+    <h2>1.B SMS Channel</h2>
+    <div class="sub">SMS In-House (Fernando + Galaxy IH + BF + 23TEL + KARIX) + Partner SMS senders (Esimproj + Galaxy Auto + Galaxy Join)</div>
+  </div>
+  <div class="slide-body">
+    <div class="chips">
+      <div class="chip"><div class="ck">FTDs</div><div class="cv">19,580</div><span class="cd pos">▲ +73.5%</span></div>
+      <div class="chip"><div class="ck">Revenue</div><div class="cv">€6.04M</div><span class="cd pos">▲ +67.9%</span></div>
+      <div class="chip"><div class="ck">Net Profit</div><div class="cv">€2.37M</div><span class="cd pos">▲ +91.2%</span></div>
+      <div class="chip"><div class="ck">Net Margin</div><div class="cv">39.3%</div><span class="cd pos">▲ +4.8pp</span></div>
+    </div>
+    <div class="two-tables">
+      <div class="bu-card">
+        <div class="section-label">1. Results</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">SMS</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>11,284</td><td>19,580</td><td class="growth pos">+73.5%</td></tr>
+            <tr><td class="label">Revenue</td><td>€3,600,301</td><td>€6,043,775</td><td class="growth pos">+67.9%</td></tr>
+            <tr><td class="label">Sending Cost</td><td>€1,370,559</td><td>€2,245,983</td><td class="growth amb">+63.9%</td></tr>
+            <tr><td class="label bold-row">Gross Profit</td><td class="bold-cell">€2,229,742</td><td class="bold-cell">€3,797,792</td><td class="growth pos">+70.3%</td></tr>
+            <tr><td class="label">Data Purchase Cost</td><td>€988,914</td><td>€1,424,915</td><td class="growth amb">+44.1%</td></tr>
+            <tr><td class="label bold-row">Net Profit</td><td class="bold-cell">€1,240,828</td><td class="bold-cell">€2,372,877</td><td class="growth pos">+91.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bu-card">
+        <div class="section-label">2. KPI's</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">SMS</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Rev / FTD</td><td>€319</td><td>€309</td><td class="growth amb">−3.3%</td></tr>
+            <tr><td class="label">Sending Cost / FTD</td><td>€121</td><td>€115</td><td class="growth pos">−5.5%</td></tr>
+            <tr><td class="label">Data Cost / FTD</td><td>€88</td><td>€73</td><td class="growth pos">−17.0%</td></tr>
+            <tr><td class="label">Total CPA / FTD</td><td>€209</td><td>€187</td><td class="growth pos">−10.3%</td></tr>
+            <tr><td class="label">Net / FTD</td><td>€110</td><td>€121</td><td class="growth pos">+10.1%</td></tr>
+            <tr><td class="label">Net Margin</td><td>34.5%</td><td>39.3%</td><td class="growth pos">+4.8pp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bu-card comments">
+    <div class="section-label">3. Comments / Insights</div>
+    <div class="insight good"><div class="insight-icon">✅</div><div>Volume backbone of Galaxy: <strong>SMS = 84% of all messaging FTDs in H2 and 65% of total Galaxy revenue</strong>.</div></div>
+    <div class="insight good"><div class="insight-icon">✅</div><div>Net grows 91% on 73% volume — operating leverage shows up.</div></div>
+    <div class="insight crit"><div class="insight-icon">🔴</div><div><strong>Heavy vendor concentration</strong>: Fernando alone = 6,983 of 19,580 H2 FTDs (36%). If Fernando relationship breaks, the whole plan is exposed.</div></div>
+    <div class="insight good"><div class="insight-icon">✅</div><div>H1 plan called for 8,272 SMS-IH FTDs, H1 actual delivered 10,584 (+28% over plan) — Galaxy historically over-delivers on SMS. Phase your skepticism accordingly.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SLIDE 6: SMS SENDERS / PARTNERS BREAKDOWN ============ -->
+<div class="slide" id="s_sms_senders">
+  <div class="slide-header">
+    <h2>1.B SMS Channel — Senders &amp; Partners</h2>
+    <div class="sub">Individual sender breakdown · 5 SMS In-House + 3 SMS Partners · Data Cost reallocated by FTD share</div>
+  </div>
+  <div class="slide-body">
+    <div class="chips">
+      <div class="chip"><div class="ck">SMS IH FTDs</div><div class="cv">15,607</div><span class="cd pos">▲ +83.9%</span></div>
+      <div class="chip"><div class="ck">SMS Partner FTDs</div><div class="cv">3,972</div><span class="cd pos">▲ +27.0%</span></div>
+      <div class="chip"><div class="ck">Top Sender (Fernando)</div><div class="cv">€1.42M</div><span class="cd pos">▲ +42.3%</span></div>
+      <div class="chip"><div class="ck">Fernando Concentration</div><div class="cv">36%</div><span class="cd amb">of SMS H2 FTDs</span></div>
+    </div>
+
+    <div class="bu-card">
+      <div class="section-label" style="color:var(--dk);font-size:14px;">▸ Group A — SMS In-House (5 senders)</div>
+      <table class="bu-table sender-table">
+        <thead>
+          <tr>
+            <th class="blank"></th>
+            <th class="bu-name" colspan="3">FTDs</th>
+            <th class="bu-name" colspan="3">NET PROFIT (recast)</th>
+            <th class="bu-name" colspan="2">NET MARGIN</th>
+          </tr>
+          <tr>
+            <th class="sub" style="text-align:left;padding-left:12px;">Sender</th>
+            <th class="sub">H1</th><th class="sub">H2</th><th class="sub">Δ%</th>
+            <th class="sub">H1</th><th class="sub">H2</th><th class="sub">Δ%</th>
+            <th class="sub">H1</th><th class="sub">H2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label">Fernando</td><td>4,694</td><td>6,983</td><td class="growth pos">+48.8%</td><td>€997K</td><td>€1,419K</td><td class="growth pos">+42.3%</td><td>46.7%</td><td>48.4%</td></tr>
+          <tr><td class="label">Galaxy IH</td><td>664</td><td>1,415</td><td class="growth pos">+113.1%</td><td>€22K</td><td>€132K</td><td class="growth pos">+513.0%</td><td>11.0%</td><td>31.3%</td></tr>
+          <tr><td class="label">BF</td><td>2,798</td><td>3,449</td><td class="growth pos">+23.3%</td><td>€40K</td><td>€128K</td><td class="growth pos">+218.5%</td><td>14.1%</td><td>33.8%</td></tr>
+          <tr><td class="label">23TEL</td><td>0</td><td>1,880</td><td class="growth amb">N/A</td><td>€0</td><td>€92K</td><td class="growth amb">N/A</td><td>—</td><td>17.8%</td></tr>
+          <tr><td class="label">KARIX</td><td>0</td><td>1,880</td><td class="growth amb">N/A</td><td>€0</td><td>€92K</td><td class="growth amb">N/A</td><td>—</td><td>17.8%</td></tr>
+          <tr style="background:var(--dk2);"><td class="label" style="background:var(--dk2) !important;color:var(--wh) !important;">SMS IH Subtotal</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">8,156</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">15,607</td><td class="growth pos">+91.4%</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">€1,059K</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">€1,863K</td><td class="growth pos">+75.9%</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">38.9%</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">38.6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bu-card">
+      <div class="section-label" style="color:var(--dk);font-size:14px;">▸ Group B — SMS Partners (3 senders)</div>
+      <table class="bu-table sender-table">
+        <thead>
+          <tr>
+            <th class="blank"></th>
+            <th class="bu-name" colspan="3">FTDs</th>
+            <th class="bu-name" colspan="3">NET PROFIT (recast)</th>
+            <th class="bu-name" colspan="2">NET MARGIN</th>
+          </tr>
+          <tr>
+            <th class="sub" style="text-align:left;padding-left:12px;">Sender</th>
+            <th class="sub">H1</th><th class="sub">H2</th><th class="sub">Δ%</th>
+            <th class="sub">H1</th><th class="sub">H2</th><th class="sub">Δ%</th>
+            <th class="sub">H1</th><th class="sub">H2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label">Esimproj</td><td>2,197</td><td>2,672</td><td class="growth pos">+21.6%</td><td>€102K</td><td>€343K</td><td class="growth pos">+236.0%</td><td>14.4%</td><td>39.1%</td></tr>
+          <tr><td class="label">Galaxy Join</td><td>787</td><td>820</td><td class="growth pos">+4.2%</td><td>€74K</td><td>€108K</td><td class="growth pos">+46.4%</td><td>30.9%</td><td>43.2%</td></tr>
+          <tr><td class="label">Galaxy Auto</td><td>144</td><td>480</td><td class="growth pos">+233.3%</td><td>€11K</td><td>€54K</td><td class="growth pos">+409.5%</td><td>27.7%</td><td>37.7%</td></tr>
+          <tr style="background:var(--dk2);"><td class="label" style="background:var(--dk2) !important;color:var(--wh) !important;">SMS Partners Subtotal</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">3,128</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">3,972</td><td class="growth pos">+27.0%</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">€187K</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">€505K</td><td class="growth pos">+170.5%</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">18.5%</td><td style="background:var(--dk2);color:var(--wh);font-weight:700;">40.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bu-card" style="border-top:3px solid var(--dk); background:var(--dk2);">
+      <div style="display:flex;justify-content:space-between;align-items:center;color:var(--wh);">
+        <div style="font-weight:700;font-size:15px;letter-spacing:.04em;">▸ SMS TOTAL (all 8 senders)</div>
+        <div style="display:flex;gap:24px;font-size:14px;">
+          <span><strong>FTDs:</strong> 11,284 → <strong style="color:var(--tn);">19,580</strong> <span style="color:#A0E0B0;">(+73.5%)</span></span>
+          <span><strong>Net:</strong> €1,241K → <strong style="color:var(--tn);">€2,373K</strong> <span style="color:#A0E0B0;">(+91.2%)</span></span>
+          <span><strong>Margin:</strong> 34.5% → <strong style="color:var(--tn);">39.3%</strong> <span style="color:#A0E0B0;">(+4.8pp)</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bu-card comments">
+      <div class="section-label">Comments / Insights</div>
+      <div class="insight crit"><div class="insight-icon">🔴</div><div><strong>Fernando concentration:</strong> 6,983 of 19,580 SMS H2 FTDs = 36%. Net contribution €1.42M of €2.37M = 60% of SMS net. Single-vendor exposure risk.</div></div>
+      <div class="insight warn"><div class="insight-icon">⚠️</div><div><strong>23TEL + KARIX placeholders:</strong> identical month-by-month numbers in source. €184K combined H2 net at stake. Treat as upside-only, not committed.</div></div>
+      <div class="insight good"><div class="insight-icon">✅</div><div><strong>SMS Partners turnaround:</strong> subtotal margin expands from 18.5% → 40.0% (+22pp). Esimproj alone drives 67% of partner SMS growth.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SLIDE 6: WA ============ -->
+<div class="slide" id="s6">
+  <div class="slide-header">
+    <h2>1.C WA Channel</h2>
+    <div class="sub">The silent turnaround story — channel shrinks volume but flips from -€94K to +€112K</div>
+  </div>
+  <div class="slide-body">
+    <div class="chips">
+      <div class="chip"><div class="ck">FTDs</div><div class="cv">1,450</div><span class="cd neg">▼ −40.3%</span></div>
+      <div class="chip"><div class="ck">Revenue</div><div class="cv">€497K</div><span class="cd neg">▼ −37.4%</span></div>
+      <div class="chip"><div class="ck">Net Profit</div><div class="cv">€112K</div><span class="cd pos">▲ swing +€206K</span></div>
+      <div class="chip"><div class="ck">Net Margin</div><div class="cv">22.5%</div><span class="cd pos">▲ +34.3pp</span></div>
+    </div>
+    <div class="two-tables">
+      <div class="bu-card">
+        <div class="section-label">1. Results</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">WA</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>2,428</td><td>1,450</td><td class="growth neg">−40.3%</td></tr>
+            <tr><td class="label">Revenue</td><td>€793,956</td><td>€497,350</td><td class="growth neg">−37.4%</td></tr>
+            <tr><td class="label">Sending Cost</td><td>€675,184</td><td>€279,850</td><td class="growth pos">−58.6%</td></tr>
+            <tr><td class="label bold-row">Gross Profit</td><td class="bold-cell">€118,772</td><td class="bold-cell">€217,500</td><td class="growth pos">+83.1%</td></tr>
+            <tr><td class="label">Data Purchase Cost</td><td>€212,790</td><td>€105,531</td><td class="growth pos">−50.4%</td></tr>
+            <tr><td class="label bold-row">Net Profit</td><td class="bold-cell">−€94,018</td><td class="bold-cell">€111,969</td><td class="growth pos">swing +€206K</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bu-card">
+        <div class="section-label">2. KPI's</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">WA</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Rev / FTD</td><td>€327</td><td>€343</td><td class="growth pos">+4.9%</td></tr>
+            <tr><td class="label">Sending Cost / FTD</td><td>€278</td><td>€193</td><td class="growth pos">−30.6%</td></tr>
+            <tr><td class="label">Data Cost / FTD</td><td>€88</td><td>€73</td><td class="growth pos">−17.0%</td></tr>
+            <tr><td class="label">Total CPA / FTD</td><td>€366</td><td>€266</td><td class="growth pos">−27.3%</td></tr>
+            <tr><td class="label">Net / FTD</td><td>−€39</td><td>€77</td><td class="growth pos">swing +€116</td></tr>
+            <tr><td class="label">Net Margin</td><td>−11.8%</td><td>22.5%</td><td class="growth pos">+34.3pp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bu-card comments">
+    <div class="section-label">3. Comments / Insights</div>
+    <div class="insight good"><div class="insight-icon">✅</div><div><strong>THE SILENT TURNAROUND</strong> of the whole plan. After Data Cost reallocation, WA was structurally LOSING money in H1 (-€94K). H2 plan flips it to +€112K.</div></div>
+    <div class="insight good"><div class="insight-icon">✅</div><div>Mechanism: cut volume 40%, cut sending cost 59%, hold Rev/FTD steady, raise Net Margin from -12% to +22%.</div></div>
+    <div class="insight warn"><div class="insight-icon">⚠️</div><div>Worth asking Galaxy: is this deliberate "cut the unprofitable bad-vendor traffic" or accidental "we lost a vendor"? <strong>The plan reads better if it's deliberate.</strong></div></div>
+    <div class="insight warn"><div class="insight-icon">📌</div><div>WA is the ONLY Messaging channel that shrinks — flag this so the Galaxy team owns the narrative.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SLIDE 7: SEO ============ -->
+<div class="slide" id="s7">
+  <div class="slide-header">
+    <h2>2. SEO Business</h2>
+    <div class="sub">Lower volume + higher per-FTD value · No variable costs in this model</div>
+  </div>
+  <div class="slide-body">
+    <div class="chips">
+      <div class="chip"><div class="ck">FTDs</div><div class="cv">89</div><span class="cd neg">▼ −25.8%</span></div>
+      <div class="chip"><div class="ck">Revenue</div><div class="cv">€217K</div><span class="cd pos">▲ +11.1%</span></div>
+      <div class="chip"><div class="ck">Net Profit</div><div class="cv">€217K</div><span class="cd pos">▲ +11.1%</span></div>
+      <div class="chip"><div class="ck">Rev / FTD</div><div class="cv">€2,441</div><span class="cd pos">▲ +50.1%</span></div>
+    </div>
+    <div class="two-tables">
+      <div class="bu-card">
+        <div class="section-label">1. Results</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">SEO</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>120</td><td>89</td><td class="growth neg">−25.8%</td></tr>
+            <tr><td class="label">Revenue</td><td>€195,214</td><td>€216,790</td><td class="growth pos">+11.1%</td></tr>
+            <tr><td class="label">Sending Cost</td><td>€0</td><td>€0</td><td class="growth neu">—</td></tr>
+            <tr><td class="label bold-row">Gross Profit</td><td class="bold-cell">€195,214</td><td class="bold-cell">€216,790</td><td class="growth pos">+11.1%</td></tr>
+            <tr><td class="label">Data Purchase Cost</td><td>€0</td><td>€0</td><td class="growth neu">—</td></tr>
+            <tr><td class="label bold-row">Net Profit</td><td class="bold-cell">€195,214</td><td class="bold-cell">€216,790</td><td class="growth pos">+11.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bu-card">
+        <div class="section-label">2. KPI's</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">SEO</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Rev / FTD</td><td>€1,627</td><td>€2,441</td><td class="growth pos">+50.1%</td></tr>
+            <tr><td class="label">Net / FTD</td><td>€1,627</td><td>€2,441</td><td class="growth pos">+50.1%</td></tr>
+            <tr><td class="label">Net Margin</td><td>100%</td><td>100%</td><td class="growth pos">flat</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bu-card comments">
+    <div class="section-label">3. Comments / Insights</div>
+    <div class="insight warn"><div class="insight-icon">📌</div><div>SEO is <strong>15× more profitable per FTD than messaging</strong> — but it's only 89 FTDs in H2 (0.3% of total Galaxy volume).</div></div>
+    <div class="insight crit"><div class="insight-icon">🔴</div><div>The WHOLE plan hinges on <strong>Rev/FTD jumping 50% (€1,627 → €2,441)</strong>. What's the business driver? Need Galaxy to defend this assumption.</div></div>
+    <div class="insight crit"><div class="insight-icon">🔴</div><div>FTD volume drops 26%. Combined with the per-FTD assumption — if Rev/FTD doesn't lift, BU misses badly.</div></div>
+    <div class="insight warn"><div class="insight-icon">⚠️</div><div>Margin stays at 100% because SEO has no variable cost in this model. Real costs (SEO tooling, content production, person-cost) are not in this P&L — flag whether they should be.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SLIDE 8: GLOBIGO ============ -->
+<div class="slide" id="s8">
+  <div class="slide-header">
+    <h2>3. Globigo Business</h2>
+    <div class="sub">Affiliate network · The riskiest BU in the plan — 8.6× FTDs in 6 months</div>
+  </div>
+  <div class="slide-body">
+    <div class="chips">
+      <div class="chip"><div class="ck">FTDs</div><div class="cv">7,860</div><span class="cd neg">▲ +765.6%</span></div>
+      <div class="chip"><div class="ck">Revenue</div><div class="cv">€2.57M</div><span class="cd neg">▲ +816.4%</span></div>
+      <div class="chip"><div class="ck">Net Profit</div><div class="cv">€680K</div><span class="cd neg">▲ +924.7%</span></div>
+      <div class="chip"><div class="ck">Net Margin</div><div class="cv">26.5%</div><span class="cd pos">▲ +2.8pp</span></div>
+    </div>
+    <div class="two-tables">
+      <div class="bu-card">
+        <div class="section-label">1. Results</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">GLOBIGO</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td>—</td><td>—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>908</td><td>7,860</td><td class="growth neg">+765.6%</td></tr>
+            <tr><td class="label">Revenue</td><td>€279,964</td><td>€2,565,700</td><td class="growth neg">+816.4%</td></tr>
+            <tr><td class="label">Affiliate Payout</td><td>€204,581</td><td>€1,876,490</td><td class="growth neg">+817.2%</td></tr>
+            <tr><td class="label bold-row">Gross Profit</td><td class="bold-cell">€75,383</td><td class="bold-cell">€689,210</td><td class="growth neg">+814.3%</td></tr>
+            <tr><td class="label">Other / Overhead</td><td>€9,000</td><td>€9,000</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Data Purchase Cost</td><td>€0</td><td>€0</td><td class="growth neu">—</td></tr>
+            <tr><td class="label bold-row">Net Profit</td><td class="bold-cell">€66,383</td><td class="bold-cell">€680,210</td><td class="growth neg">+924.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bu-card">
+        <div class="section-label">2. KPI's</div>
+        <table class="bu-table">
+          <thead>
+            <tr><th class="blank"></th><th class="bu-name" colspan="3">GLOBIGO</th></tr>
+            <tr><th class="blank"></th><th class="sub">H1</th><th class="sub">H2</th><th class="sub">Growth %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Rev / FTD</td><td>€308</td><td>€311</td><td class="growth pos">+0.7%</td></tr>
+            <tr><td class="label">Aff Cost / FTD</td><td>€225</td><td>€239</td><td class="growth amb">+6.0%</td></tr>
+            <tr><td class="label">Gross Margin</td><td>26.9%</td><td>26.9%</td><td class="growth pos">flat</td></tr>
+            <tr><td class="label">Net Margin</td><td>23.7%</td><td>26.5%</td><td class="growth pos">+2.8pp</td></tr>
+            <tr><td class="label">Affiliate Count (Dec)</td><td>—</td><td>29</td><td class="growth amb">needs 2× from 14</td></tr>
+            <tr><td class="label">FTDs / Aff / mo (Dec)</td><td>—</td><td>65</td><td class="growth amb">+18% prod.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bu-card comments">
+    <div class="section-label">3. Comments / Insights</div>
+    <div class="insight crit"><div class="insight-icon">🔴</div><div><strong>THE RISKIEST BU in the plan.</strong> 8.6× FTDs and 9.2× Net Profit in 6 months — stretch target, not a forecast.</div></div>
+    <div class="insight crit"><div class="insight-icon">🔴</div><div>Two compounding assumptions: <strong>(a)</strong> double affiliate count from 14 to 29, <strong>(b)</strong> raise productivity per affiliate from 55 → 65 FTDs/month (+18%). BOTH have to hit.</div></div>
+    <div class="insight crit"><div class="insight-icon">🔴</div><div>H1 actual hit only <strong>15% of H1 plan FTDs (908 vs 6,182)</strong> — historic execution at 6× under-delivery. The H2 plan does not seem to internalize this.</div></div>
+    <div class="insight warn"><div class="insight-icon">⚠️</div><div>Cost grows faster than Rev (+817% vs +816%) — by ¢. Plan implies zero negotiating leverage as affiliate base grows. Worth challenging.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SLIDE 9: STRATEGIC FLAGS ============ -->
+<div class="slide" id="s9">
+  <div class="slide-header">
+    <h2>5 Strategic Flags to Surface with Galaxy</h2>
+    <div class="sub">Risks worth discussing before signing off on the H2 plan</div>
+  </div>
+  <div class="slide-body">
+    <div class="risk-card red">
+      <h4>1. Globigo Stretch Ramp <span class="badge red">CRITICAL</span></h4>
+      <p>8.6× FTDs + 9.2× Net Profit in 6 months. <strong>H1 actual hit only 15% of H1 plan (908 vs 6,182).</strong> Plan does not internalize 6× historic under-delivery on this BU.<br><strong>Recommendation:</strong> ask Galaxy for a downside scenario where Globigo hits 30-50% of H2 plan.</p>
+    </div>
+    <div class="risk-card red">
+      <h4>2. Fernando Vendor Concentration <span class="badge red">CRITICAL</span></h4>
+      <p>Single SMS vendor = <strong>~36% of Messaging Net Profit and ~24% of total Galaxy Net</strong>. If Fernando relationship breaks (commercial dispute, price hike, account closure), the H2 plan misses by 10-25%.<br><strong>Recommendation:</strong> surface as concentration risk; ask Galaxy what diversification plan exists.</p>
+    </div>
+    <div class="risk-card red">
+      <h4>3. SEO Single-Assumption Plan <span class="badge red">CRITICAL</span></h4>
+      <p>Whole SEO BU hinges on Rev/FTD lifting +50% (€1,627 → €2,441) with FTD volume <strong>DROPPING 26%</strong>. No triangulation shown in source plan.<br><strong>Recommendation:</strong> ask Galaxy what business driver supports the per-FTD value lift.</p>
+    </div>
+    <div class="risk-card amber">
+      <h4>4. 23TEL + KARIX Placeholder Forecasts <span class="badge amber">WATCH</span></h4>
+      <p>Source's own annotation: "currently identical month-by-month, suggesting a shared placeholder ramp-up template rather than vendor-specific forecasts." Combined <strong>€155K H2 net</strong> at stake.<br><strong>Recommendation:</strong> ask Galaxy for the bottom-up forecast or treat as upside-only.</p>
+    </div>
+    <div class="risk-card amber">
+      <h4>5. WA Channel Strategy <span class="badge amber">WATCH</span></h4>
+      <p>WA is the only Messaging channel that <strong>SHRINKS</strong> in H2 (FTDs −40%). After Data Cost reallocation, this is the right call (turns -€94K loss into +€112K profit). But the plan does not narrate this as deliberate.<br><strong>Recommendation:</strong> surface as a deliberate efficiency story OR ask whether this is unintended (lost vendor / Meta restrictions).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SLIDE 10: METHODOLOGY ============ -->
+<div class="slide" id="s10">
+  <div class="slide-header">
+    <h2>Methodology</h2>
+    <div class="sub">Data Cost reallocation rule + channel mapping + reconciliation</div>
+  </div>
+  <div class="slide-body">
+    <div class="insight info">
+      <div class="insight-icon">💡</div>
+      <div>
+        <strong>The reallocation problem.</strong> Galaxy's source plan placed "Operation Cost" 100% on Partners in H1 Actual (€1,272,692) and split it across SMS / Partners / Email / SEO in H2 Plan (€1,714,794 total). This created a comparison artifact: the source plan showed SMS-IH Net Margin compressing 28pp H1→H2 because all H2 Op Cost was newly allocated there. Per Guy's framework, Op Cost = Data Purchase Cost (cost of buying contact lists) and should ONLY be borne by channels that purchase data — i.e. the messaging channels (Email, SMS, WA, Partners). SEO does not purchase contact lists. Globigo does not purchase contact lists.
+      </div>
+    </div>
+    <div class="insight good">
+      <div class="insight-icon">✅</div>
+      <div>
+        <strong>The reallocation rule.</strong> Pool the Op Cost (excl. Globigo). Redistribute by FTD share across messaging channels only. SEO and Globigo bear zero. Same rule applied to H1 for apples-to-apples comparison.<br>
+        <strong>Allocation rate H1:</strong> €87.6/FTD (1,272,692 ÷ 14,522 messaging FTDs)<br>
+        <strong>Allocation rate H2:</strong> €72.8/FTD (1,714,794 ÷ 23,563 messaging FTDs)
+      </div>
+    </div>
+    <div style="background:var(--wh);border-radius:6px;padding:12px 16px;box-shadow:0 1px 4px rgba(45,74,62,.08);">
+      <div class="section-label">Channel Mapping (confirmed with Guy 2026-06-29)</div>
+      <table class="bu-table" style="margin-top:6px;">
+        <tbody>
+          <tr><td class="label" style="width:160px;">Email channel</td><td style="text-align:left;">Email IH + EMAILM (partner email)</td></tr>
+          <tr><td class="label">SMS channel</td><td style="text-align:left;">SMS IH (Fernando + Galaxy IH + BF + 23TEL + KARIX) + Partner SMS senders (Esimproj + Galaxy Auto + Galaxy Join)</td></tr>
+          <tr><td class="label">WA channel</td><td style="text-align:left;">WA sub-line under SMS IH only</td></tr>
+          <tr><td class="label">SEO</td><td style="text-align:left;">Standalone — not part of messaging breakdown</td></tr>
+          <tr><td class="label">Globigo</td><td style="text-align:left;">Standalone — affiliate network, tracked separately</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="insight good">
+      <div class="insight-icon">✅</div>
+      <div>
+        <strong>Reconciliation check.</strong> Recast Messaging Net (€2,936,078) + SEO Net (€216,790) = €3,152,868 — matches the source plan's "Total GG excl. Globigo" Net Profit exactly. The reallocation moves money BETWEEN buckets; the aggregate is unchanged.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APPENDIX A: FTD GROWTH PER CHANNEL ============ -->
+<div class="slide" id="s_appendix_a">
+  <div class="slide-header">
+    <h2>Appendix A — H2 FTD Growth per Channel</h2>
+    <div class="sub">Monthly FTDs · Contacts &amp; Conversion % placeholders for Galaxy team to fill · MxM growth derived from source FTD plan</div>
+  </div>
+  <div class="slide-body">
+    <div class="bu-card" style="flex:1 1 0;min-height:0;overflow-y:auto;">
+
+      <div style="margin-bottom:14px;">
+        <div style="background:var(--dk);color:var(--wh);font-weight:700;padding:5px 12px;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;border-radius:4px 4px 0 0;">SMS</div>
+        <table class="bu-table" style="border:1px solid #1a1a1a;border-top:none;">
+          <thead>
+            <tr>
+              <th class="sub" style="text-align:left;padding-left:12px;width:170px;">Metric</th>
+              <th class="sub">Jul</th><th class="sub">Aug</th><th class="sub">Sep</th><th class="sub">Oct</th><th class="sub">Nov</th><th class="sub">Dec</th><th class="sub">H2 Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>2,449</td><td>2,769</td><td>3,080</td><td>3,433</td><td>3,760</td><td>4,091</td><td><strong>19,582</strong></td></tr>
+            <tr><td class="label">MxM Growth %</td><td class="growth neu">—</td><td class="growth pos">+13.1%</td><td class="growth pos">+11.2%</td><td class="growth pos">+11.5%</td><td class="growth pos">+9.5%</td><td class="growth pos">+8.8%</td><td class="growth neu">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <div style="margin-bottom:14px;">
+        <div style="background:var(--dk);color:var(--wh);font-weight:700;padding:5px 12px;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;border-radius:4px 4px 0 0;">WA</div>
+        <table class="bu-table" style="border:1px solid #1a1a1a;border-top:none;">
+          <thead>
+            <tr>
+              <th class="sub" style="text-align:left;padding-left:12px;width:170px;">Metric</th>
+              <th class="sub">Jul</th><th class="sub">Aug</th><th class="sub">Sep</th><th class="sub">Oct</th><th class="sub">Nov</th><th class="sub">Dec</th><th class="sub">H2 Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>185</td><td>207</td><td>229</td><td>254</td><td>276</td><td>299</td><td><strong>1,450</strong></td></tr>
+            <tr><td class="label">MxM Growth %</td><td class="growth neu">—</td><td class="growth pos">+11.9%</td><td class="growth pos">+10.6%</td><td class="growth pos">+10.9%</td><td class="growth pos">+8.7%</td><td class="growth pos">+8.3%</td><td class="growth neu">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <div style="margin-bottom:14px;">
+        <div style="background:var(--dk);color:var(--wh);font-weight:700;padding:5px 12px;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;border-radius:4px 4px 0 0;">Email</div>
+        <table class="bu-table" style="border:1px solid #1a1a1a;border-top:none;">
+          <thead>
+            <tr>
+              <th class="sub" style="text-align:left;padding-left:12px;width:170px;">Metric</th>
+              <th class="sub">Jul</th><th class="sub">Aug</th><th class="sub">Sep</th><th class="sub">Oct</th><th class="sub">Nov</th><th class="sub">Dec</th><th class="sub">H2 Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>309</td><td>352</td><td>396</td><td>444</td><td>491</td><td>539</td><td><strong>2,531</strong></td></tr>
+            <tr><td class="label">MxM Growth %</td><td class="growth neu">—</td><td class="growth pos">+13.9%</td><td class="growth pos">+12.5%</td><td class="growth pos">+12.1%</td><td class="growth pos">+10.6%</td><td class="growth pos">+9.8%</td><td class="growth neu">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <div style="margin-bottom:14px;">
+        <div style="background:var(--br);color:var(--wh);font-weight:700;padding:5px 12px;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;border-radius:4px 4px 0 0;">SEO</div>
+        <table class="bu-table" style="border:1px solid #1a1a1a;border-top:none;">
+          <thead>
+            <tr>
+              <th class="sub" style="text-align:left;padding-left:12px;width:170px;">Metric</th>
+              <th class="sub">Jul</th><th class="sub">Aug</th><th class="sub">Sep</th><th class="sub">Oct</th><th class="sub">Nov</th><th class="sub">Dec</th><th class="sub">H2 Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>9</td><td>12</td><td>15</td><td>16</td><td>18</td><td>19</td><td><strong>89</strong></td></tr>
+            <tr><td class="label">MxM Growth %</td><td class="growth neu">—</td><td class="growth pos">+33.3%</td><td class="growth pos">+25.0%</td><td class="growth pos">+6.7%</td><td class="growth pos">+12.5%</td><td class="growth pos">+5.6%</td><td class="growth neu">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <div style="margin-bottom:14px;">
+        <div style="background:var(--br);color:var(--wh);font-weight:700;padding:5px 12px;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;border-radius:4px 4px 0 0;">Globigo</div>
+        <table class="bu-table" style="border:1px solid #1a1a1a;border-top:none;">
+          <thead>
+            <tr>
+              <th class="sub" style="text-align:left;padding-left:12px;width:170px;">Metric</th>
+              <th class="sub">Jul</th><th class="sub">Aug</th><th class="sub">Sep</th><th class="sub">Oct</th><th class="sub">Nov</th><th class="sub">Dec</th><th class="sub">H2 Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>770</td><td>935</td><td>1,200</td><td>1,380</td><td>1,690</td><td>1,885</td><td><strong>7,860</strong></td></tr>
+            <tr><td class="label">MxM Growth %</td><td class="growth neu">—</td><td class="growth pos">+21.4%</td><td class="growth pos">+28.3%</td><td class="growth pos">+15.0%</td><td class="growth pos">+22.5%</td><td class="growth pos">+11.5%</td><td class="growth neu">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <div style="margin-bottom:14px;">
+        <div style="background:var(--dk2);color:var(--wh);font-weight:700;padding:5px 12px;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;border-radius:4px 4px 0 0;">TOTAL GALAXY</div>
+        <table class="bu-table" style="border:1px solid #1a1a1a;border-top:none;">
+          <thead>
+            <tr>
+              <th class="sub" style="text-align:left;padding-left:12px;width:170px;">Metric</th>
+              <th class="sub">Jul</th><th class="sub">Aug</th><th class="sub">Sep</th><th class="sub">Oct</th><th class="sub">Nov</th><th class="sub">Dec</th><th class="sub">H2 Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">Contacts</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">Conversion %</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td><td class="growth neu">—</td></tr>
+            <tr><td class="label">FTDs</td><td>3,722</td><td>4,275</td><td>4,920</td><td>5,527</td><td>6,235</td><td>6,833</td><td><strong>31,512</strong></td></tr>
+            <tr><td class="label">MxM Growth %</td><td class="growth neu">—</td><td class="growth pos">+14.9%</td><td class="growth pos">+15.1%</td><td class="growth pos">+12.3%</td><td class="growth pos">+12.8%</td><td class="growth pos">+9.6%</td><td class="growth neu">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ APPENDIX B1: WORK PLAN SMS ============ -->
+<div class="slide" id="s_appendix_b_sms">
+  <div class="slide-header">
+    <h2>Appendix B1 — Work Plan: SMS</h2>
+    <div class="sub">Action items per category · Q3 (Jul/Aug/Sep) and Q4 (Oct/Nov/Dec) · Template for Galaxy team to populate</div>
+  </div>
+  <div class="slide-body">
+    <div class="bu-card" style="flex:1 1 0;min-height:0;overflow-y:auto;">
+      <div class="section-label" style="color:var(--dk);font-size:14px;">SMS — H2 2026 Action Plan</div>
+      <table class="bu-table" style="border:1px solid #1a1a1a;">
+        <thead>
+          <tr>
+            <th class="blank" colspan="2"></th>
+            <th class="bu-name" colspan="3">Q3 (Jul · Aug · Sep)</th>
+            <th class="bu-name" colspan="3">Q4 (Oct · Nov · Dec)</th>
+          </tr>
+          <tr>
+            <th class="sub" style="text-align:left;padding-left:12px;width:140px;">Category</th>
+            <th class="sub" style="text-align:left;padding-left:10px;">Action</th>
+            <th class="sub">Jul</th><th class="sub">Aug</th><th class="sub">Sep</th>
+            <th class="sub">Oct</th><th class="sub">Nov</th><th class="sub">Dec</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label" style="width:140px;">★ Strategic</td><td style="text-align:left;padding-left:10px;">X.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">Tech</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">HR</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">1. Contacts — Increase</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">2. Conversion — Improve</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">3. Costs — Optimize</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APPENDIX B2: WORK PLAN EMAIL ============ -->
+<div class="slide" id="s_appendix_b_email">
+  <div class="slide-header">
+    <h2>Appendix B2 — Work Plan: EMAIL</h2>
+    <div class="sub">Action items per category · Q3 (Jul/Aug/Sep) and Q4 (Oct/Nov/Dec) · Template for Galaxy team to populate</div>
+  </div>
+  <div class="slide-body">
+    <div class="bu-card" style="flex:1 1 0;min-height:0;overflow-y:auto;">
+      <div class="section-label" style="color:var(--dk);font-size:14px;">EMAIL — H2 2026 Action Plan</div>
+      <table class="bu-table" style="border:1px solid #1a1a1a;">
+        <thead>
+          <tr>
+            <th class="blank" colspan="2"></th>
+            <th class="bu-name" colspan="3">Q3 (Jul · Aug · Sep)</th>
+            <th class="bu-name" colspan="3">Q4 (Oct · Nov · Dec)</th>
+          </tr>
+          <tr>
+            <th class="sub" style="text-align:left;padding-left:12px;width:140px;">Category</th>
+            <th class="sub" style="text-align:left;padding-left:10px;">Action</th>
+            <th class="sub">Jul</th><th class="sub">Aug</th><th class="sub">Sep</th>
+            <th class="sub">Oct</th><th class="sub">Nov</th><th class="sub">Dec</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label" style="width:140px;">★ Strategic</td><td style="text-align:left;padding-left:10px;">X.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">Tech</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">HR</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">1. Contacts — Increase</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">2. Conversion — Improve</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">3. Costs — Optimize</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APPENDIX B3: WORK PLAN WA ============ -->
+<div class="slide" id="s_appendix_b_wa">
+  <div class="slide-header">
+    <h2>Appendix B3 — Work Plan: WA</h2>
+    <div class="sub">Action items per category · Q3 (Jul/Aug/Sep) and Q4 (Oct/Nov/Dec) · Template for Galaxy team to populate</div>
+  </div>
+  <div class="slide-body">
+    <div class="bu-card" style="flex:1 1 0;min-height:0;overflow-y:auto;">
+      <div class="section-label" style="color:var(--dk);font-size:14px;">WA — H2 2026 Action Plan</div>
+      <table class="bu-table" style="border:1px solid #1a1a1a;">
+        <thead>
+          <tr>
+            <th class="blank" colspan="2"></th>
+            <th class="bu-name" colspan="3">Q3 (Jul · Aug · Sep)</th>
+            <th class="bu-name" colspan="3">Q4 (Oct · Nov · Dec)</th>
+          </tr>
+          <tr>
+            <th class="sub" style="text-align:left;padding-left:12px;width:140px;">Category</th>
+            <th class="sub" style="text-align:left;padding-left:10px;">Action</th>
+            <th class="sub">Jul</th><th class="sub">Aug</th><th class="sub">Sep</th>
+            <th class="sub">Oct</th><th class="sub">Nov</th><th class="sub">Dec</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label" style="width:140px;">★ Strategic</td><td style="text-align:left;padding-left:10px;">X.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">Tech</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">HR</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">1. Contacts — Increase</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">2. Conversion — Improve</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">3. Costs — Optimize</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APPENDIX B4: WORK PLAN SEO ============ -->
+<div class="slide" id="s_appendix_b_seo">
+  <div class="slide-header">
+    <h2>Appendix B4 — Work Plan: SEO</h2>
+    <div class="sub">Action items per category · Q3 (Jul/Aug/Sep) and Q4 (Oct/Nov/Dec) · Template for Galaxy team to populate</div>
+  </div>
+  <div class="slide-body">
+    <div class="bu-card" style="flex:1 1 0;min-height:0;overflow-y:auto;">
+      <div class="section-label" style="color:var(--dk);font-size:14px;">SEO — H2 2026 Action Plan</div>
+      <table class="bu-table" style="border:1px solid #1a1a1a;">
+        <thead>
+          <tr>
+            <th class="blank" colspan="2"></th>
+            <th class="bu-name" colspan="3">Q3 (Jul · Aug · Sep)</th>
+            <th class="bu-name" colspan="3">Q4 (Oct · Nov · Dec)</th>
+          </tr>
+          <tr>
+            <th class="sub" style="text-align:left;padding-left:12px;width:140px;">Category</th>
+            <th class="sub" style="text-align:left;padding-left:10px;">Action</th>
+            <th class="sub">Jul</th><th class="sub">Aug</th><th class="sub">Sep</th>
+            <th class="sub">Oct</th><th class="sub">Nov</th><th class="sub">Dec</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label" style="width:140px;">★ Strategic</td><td style="text-align:left;padding-left:10px;">X.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">Tech</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">HR</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">1. Contacts — Increase</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">2. Conversion — Improve</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">3. Costs — Optimize</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APPENDIX B5: WORK PLAN GLOBIGO ============ -->
+<div class="slide" id="s_appendix_b_globigo">
+  <div class="slide-header">
+    <h2>Appendix B5 — Work Plan: Globigo</h2>
+    <div class="sub">Action items per category · Q3 (Jul/Aug/Sep) and Q4 (Oct/Nov/Dec) · Template for Galaxy team to populate</div>
+  </div>
+  <div class="slide-body">
+    <div class="bu-card" style="flex:1 1 0;min-height:0;overflow-y:auto;">
+      <div class="section-label" style="color:var(--dk);font-size:14px;">GLOBIGO — H2 2026 Action Plan</div>
+      <table class="bu-table" style="border:1px solid #1a1a1a;">
+        <thead>
+          <tr>
+            <th class="blank" colspan="2"></th>
+            <th class="bu-name" colspan="3">Q3 (Jul · Aug · Sep)</th>
+            <th class="bu-name" colspan="3">Q4 (Oct · Nov · Dec)</th>
+          </tr>
+          <tr>
+            <th class="sub" style="text-align:left;padding-left:12px;width:140px;">Category</th>
+            <th class="sub" style="text-align:left;padding-left:10px;">Action</th>
+            <th class="sub">Jul</th><th class="sub">Aug</th><th class="sub">Sep</th>
+            <th class="sub">Oct</th><th class="sub">Nov</th><th class="sub">Dec</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="label" style="width:140px;">★ Strategic</td><td style="text-align:left;padding-left:10px;">X.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">Tech</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">HR</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">1. Contacts — Increase</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">2. Conversion — Improve</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td colspan="8" style="background:var(--cr);height:6px;padding:0;border:none;"></td></tr>
+          <tr><td class="label" style="width:140px;">3. Costs — Optimize</td><td style="text-align:left;padding-left:10px;">1.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">2.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td class="label" style="width:140px;"></td><td style="text-align:left;padding-left:10px;">3.</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<div class="nav" id="nav">
+  <button onclick="prev()" title="Previous (←)">&#8592;</button>
+  <div class="dots" id="dots"></div>
+  <span class="ctr" id="ctr">1 / 17</span>
+  <button onclick="next()" title="Next (→)">&#8594;</button>
+</div>
+
+<script>
+const N = 17;
+let cur = 1;
+
+function show(n) {
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i + 1 === n));
+  document.querySelectorAll('.di').forEach((d, i) => d.classList.toggle('active', i + 1 === n));
+  document.getElementById('ctr').textContent = n + ' / ' + N;
+  cur = n;
+}
+function next() { if (cur < N) show(cur + 1); }
+function prev() { if (cur > 1) show(cur - 1); }
+
+const dotsEl = document.getElementById('dots');
+for (let i = 1; i <= N; i++) {
+  const d = document.createElement('div');
+  d.className = 'di' + (i === 1 ? ' active' : '');
+  d.onclick = () => show(i);
+  dotsEl.appendChild(d);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')                    { e.preventDefault(); prev(); }
+});
+
+let tx = 0;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend',   e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+});
+</script>
+</body>
+</html>
